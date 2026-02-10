@@ -1,0 +1,2981 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_6e3fc4d06520ff2e493cffd075e640e5 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/gh/python-visualization/folium@main/folium/templates/leaflet_heat.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/leaflet.markercluster.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.1.0/MarkerCluster.Default.css"/>
+</head>
+<body>
+    
+    
+    <div style="position:fixed;top:10px;left:60px;z-index:1000;background:white;
+         padding:10px 20px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,0.3);
+         font-family:Arial;">
+        <h3 style="margin:0;color:#2E86AB;">🗺️ São José dos Pinhais - Mapa Comercial</h3>
+        <p style="margin:5px 0 0;font-size:12px;color:#666;">
+        Dados IBGE/CNES | Projeções 2026-2032 | Autor: Luiz Tiago Wilcke</p>
+    </div>
+    
+            <div class="folium-map" id="map_6e3fc4d06520ff2e493cffd075e640e5" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_6e3fc4d06520ff2e493cffd075e640e5 = L.map(
+                "map_6e3fc4d06520ff2e493cffd075e640e5",
+                {
+                    center: [-25.5302, -49.2084],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_32165adcb1adc9a1fbef722ab32ccd31 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_32165adcb1adc9a1fbef722ab32ccd31.addTo(map_6e3fc4d06520ff2e493cffd075e640e5);
+        
+    
+            var feature_group_7c6d86335c2f4989f57eba17f4dd417e = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var heat_map_f9db7c8fdd23a0977c6d794f6b14c676 = L.heatLayer(
+                [[-25.5302, -49.2084, 2850], [-25.518, -49.175, 2340], [-25.545, -49.22, 1120], [-25.522, -49.19, 980], [-25.538, -49.23, 760], [-25.515, -49.185, 450], [-25.535, -49.215, 1560], [-25.542, -49.235, 890], [-25.528, -49.205, 670], [-25.56, -49.25, 1340], [-25.51, -49.17, 520], [-25.57, -49.26, 380], [-25.58, -49.27, 290], [-25.505, -49.165, 780], [-25.532, -49.21, 450], [-25.6, -49.28, 210], [-25.525, -49.195, 380], [-25.535, -49.225, 320], [-25.52, -49.18, 560], [-25.55, -49.24, 290]],
+                {
+  "minOpacity": 0.5,
+  "maxZoom": 13,
+  "radius": 25,
+  "blur": 15,
+}
+            );
+        
+    
+            heat_map_f9db7c8fdd23a0977c6d794f6b14c676.addTo(feature_group_7c6d86335c2f4989f57eba17f4dd417e);
+        
+    
+            feature_group_7c6d86335c2f4989f57eba17f4dd417e.addTo(map_6e3fc4d06520ff2e493cffd075e640e5);
+        
+    
+            var feature_group_1b15f8512698a9d471fb5cb60d0b4481 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_marker_935928aaeac8d1c8e448e5de3f633b97 = L.circleMarker(
+                [-25.5302, -49.2084],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_8438d42f12270b7e2c45348b5e76a95c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_911c2a9f3795dbacb87aa0b46d4405c1 = $(`<div id="html_911c2a9f3795dbacb87aa0b46d4405c1" style="width: 100.0%; height: 100.0%;"><b>Centro</b><br>Zona: Urbana Central</div>`)[0];
+                popup_8438d42f12270b7e2c45348b5e76a95c.setContent(html_911c2a9f3795dbacb87aa0b46d4405c1);
+            
+        
+
+        circle_marker_935928aaeac8d1c8e448e5de3f633b97.bindPopup(popup_8438d42f12270b7e2c45348b5e76a95c)
+        ;
+
+        
+    
+    
+            var circle_marker_b7668f25af6743263cce0e5f7f3cad53 = L.circleMarker(
+                [-25.518, -49.175],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_3a402c07384384b27fb5d1217bdc5ed2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4f51eb7150253d9ddba14d6f019fd9f7 = $(`<div id="html_4f51eb7150253d9ddba14d6f019fd9f7" style="width: 100.0%; height: 100.0%;"><b>Afonso Pena</b><br>Zona: Urbana</div>`)[0];
+                popup_3a402c07384384b27fb5d1217bdc5ed2.setContent(html_4f51eb7150253d9ddba14d6f019fd9f7);
+            
+        
+
+        circle_marker_b7668f25af6743263cce0e5f7f3cad53.bindPopup(popup_3a402c07384384b27fb5d1217bdc5ed2)
+        ;
+
+        
+    
+    
+            var circle_marker_77ac05ac361694350714e8a7ae77a77f = L.circleMarker(
+                [-25.545, -49.22],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_02de09da9108eeb99c920c2b7d5162be = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_02d4a15dd28ec9f75d3f052783d1486c = $(`<div id="html_02d4a15dd28ec9f75d3f052783d1486c" style="width: 100.0%; height: 100.0%;"><b>Costeira</b><br>Zona: Urbana</div>`)[0];
+                popup_02de09da9108eeb99c920c2b7d5162be.setContent(html_02d4a15dd28ec9f75d3f052783d1486c);
+            
+        
+
+        circle_marker_77ac05ac361694350714e8a7ae77a77f.bindPopup(popup_02de09da9108eeb99c920c2b7d5162be)
+        ;
+
+        
+    
+    
+            var circle_marker_b3136ac459242ff45cf1a6b8645f8cb1 = L.circleMarker(
+                [-25.522, -49.19],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_08de00384615492c0b17ef50e1f2300a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_19f35deb5ae60e7bba232765316f36af = $(`<div id="html_19f35deb5ae60e7bba232765316f36af" style="width: 100.0%; height: 100.0%;"><b>Cruzeiro</b><br>Zona: Urbana</div>`)[0];
+                popup_08de00384615492c0b17ef50e1f2300a.setContent(html_19f35deb5ae60e7bba232765316f36af);
+            
+        
+
+        circle_marker_b3136ac459242ff45cf1a6b8645f8cb1.bindPopup(popup_08de00384615492c0b17ef50e1f2300a)
+        ;
+
+        
+    
+    
+            var circle_marker_28f6cbf41a0fccd94c34035e4761fb7e = L.circleMarker(
+                [-25.538, -49.23],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_b651fdb33b55ad84d475360565dfe85b = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a4c7d1c10a02df03b369c72697a437aa = $(`<div id="html_a4c7d1c10a02df03b369c72697a437aa" style="width: 100.0%; height: 100.0%;"><b>São Cristóvão</b><br>Zona: Urbana</div>`)[0];
+                popup_b651fdb33b55ad84d475360565dfe85b.setContent(html_a4c7d1c10a02df03b369c72697a437aa);
+            
+        
+
+        circle_marker_28f6cbf41a0fccd94c34035e4761fb7e.bindPopup(popup_b651fdb33b55ad84d475360565dfe85b)
+        ;
+
+        
+    
+    
+            var circle_marker_50114db864a2c0e3e4abf38036806a67 = L.circleMarker(
+                [-25.515, -49.185],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_b4b77af18aa56b644e6e53dfdb810505 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_516eb76eac62ed9e0277b22f57538665 = $(`<div id="html_516eb76eac62ed9e0277b22f57538665" style="width: 100.0%; height: 100.0%;"><b>Boneca do Iguaçu</b><br>Zona: Urbana</div>`)[0];
+                popup_b4b77af18aa56b644e6e53dfdb810505.setContent(html_516eb76eac62ed9e0277b22f57538665);
+            
+        
+
+        circle_marker_50114db864a2c0e3e4abf38036806a67.bindPopup(popup_b4b77af18aa56b644e6e53dfdb810505)
+        ;
+
+        
+    
+    
+            var circle_marker_cbbc6bb5c09f6c6ea2be7511b7611322 = L.circleMarker(
+                [-25.535, -49.215],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_0010ed5a451f5d8d9bcf217e83ed2759 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_89d3b52aaf1b7d82ee21dbc572835730 = $(`<div id="html_89d3b52aaf1b7d82ee21dbc572835730" style="width: 100.0%; height: 100.0%;"><b>Parque da Fonte</b><br>Zona: Urbana</div>`)[0];
+                popup_0010ed5a451f5d8d9bcf217e83ed2759.setContent(html_89d3b52aaf1b7d82ee21dbc572835730);
+            
+        
+
+        circle_marker_cbbc6bb5c09f6c6ea2be7511b7611322.bindPopup(popup_0010ed5a451f5d8d9bcf217e83ed2759)
+        ;
+
+        
+    
+    
+            var circle_marker_aca03adc1f6567144982b1dca10fe387 = L.circleMarker(
+                [-25.542, -49.235],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_c8b4f6e73f55c3980bdaf8872c8d7aaf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_31075136e195af4dcd6e54def188eec2 = $(`<div id="html_31075136e195af4dcd6e54def188eec2" style="width: 100.0%; height: 100.0%;"><b>Cidade Jardim</b><br>Zona: Urbana</div>`)[0];
+                popup_c8b4f6e73f55c3980bdaf8872c8d7aaf.setContent(html_31075136e195af4dcd6e54def188eec2);
+            
+        
+
+        circle_marker_aca03adc1f6567144982b1dca10fe387.bindPopup(popup_c8b4f6e73f55c3980bdaf8872c8d7aaf)
+        ;
+
+        
+    
+    
+            var circle_marker_b3791f44c736982d1541b4158066d703 = L.circleMarker(
+                [-25.528, -49.205],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_07eb10cd33a0b88d38a5ffb6d3fd40f7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7438b4fbc6c2ffd8d5a893026ec99034 = $(`<div id="html_7438b4fbc6c2ffd8d5a893026ec99034" style="width: 100.0%; height: 100.0%;"><b>Quississana</b><br>Zona: Urbana</div>`)[0];
+                popup_07eb10cd33a0b88d38a5ffb6d3fd40f7.setContent(html_7438b4fbc6c2ffd8d5a893026ec99034);
+            
+        
+
+        circle_marker_b3791f44c736982d1541b4158066d703.bindPopup(popup_07eb10cd33a0b88d38a5ffb6d3fd40f7)
+        ;
+
+        
+    
+    
+            var circle_marker_61ba18292746a0d86b82e1b6feeaa46d = L.circleMarker(
+                [-25.56, -49.25],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_b964b0cda19737c6796e52b59cb6297a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1be6d391d654efd58f35311f0ccad490 = $(`<div id="html_1be6d391d654efd58f35311f0ccad490" style="width: 100.0%; height: 100.0%;"><b>São Marcos</b><br>Zona: Periurbana</div>`)[0];
+                popup_b964b0cda19737c6796e52b59cb6297a.setContent(html_1be6d391d654efd58f35311f0ccad490);
+            
+        
+
+        circle_marker_61ba18292746a0d86b82e1b6feeaa46d.bindPopup(popup_b964b0cda19737c6796e52b59cb6297a)
+        ;
+
+        
+    
+    
+            var circle_marker_edfcaacd4c0f003dc4836f52fb28ed79 = L.circleMarker(
+                [-25.51, -49.17],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_b9611a1c13276277d58e1ffafb54f69f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3687bb26f5114a688d5e714e5013e0f5 = $(`<div id="html_3687bb26f5114a688d5e714e5013e0f5" style="width: 100.0%; height: 100.0%;"><b>Santo Antônio</b><br>Zona: Urbana</div>`)[0];
+                popup_b9611a1c13276277d58e1ffafb54f69f.setContent(html_3687bb26f5114a688d5e714e5013e0f5);
+            
+        
+
+        circle_marker_edfcaacd4c0f003dc4836f52fb28ed79.bindPopup(popup_b9611a1c13276277d58e1ffafb54f69f)
+        ;
+
+        
+    
+    
+            var circle_marker_181c2449853fbc03369c77d23bd9c692 = L.circleMarker(
+                [-25.57, -49.26],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_aac87d864d1ad91b1c84b5fab451fd1e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_563f8663c9c31b84e213ce4e9de8e6a2 = $(`<div id="html_563f8663c9c31b84e213ce4e9de8e6a2" style="width: 100.0%; height: 100.0%;"><b>Colônia Rio Grande</b><br>Zona: Rural</div>`)[0];
+                popup_aac87d864d1ad91b1c84b5fab451fd1e.setContent(html_563f8663c9c31b84e213ce4e9de8e6a2);
+            
+        
+
+        circle_marker_181c2449853fbc03369c77d23bd9c692.bindPopup(popup_aac87d864d1ad91b1c84b5fab451fd1e)
+        ;
+
+        
+    
+    
+            var circle_marker_c4bbb7e88ca914f960b87aa8bd59c706 = L.circleMarker(
+                [-25.58, -49.27],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_6da76b480841543a3af6fd35a04d50da = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b142799340777e34ce7cb31eb5a15b5f = $(`<div id="html_b142799340777e34ce7cb31eb5a15b5f" style="width: 100.0%; height: 100.0%;"><b>Ouro Fino</b><br>Zona: Rural</div>`)[0];
+                popup_6da76b480841543a3af6fd35a04d50da.setContent(html_b142799340777e34ce7cb31eb5a15b5f);
+            
+        
+
+        circle_marker_c4bbb7e88ca914f960b87aa8bd59c706.bindPopup(popup_6da76b480841543a3af6fd35a04d50da)
+        ;
+
+        
+    
+    
+            var circle_marker_34e8243d821dbe9ce2435a51adbe95c0 = L.circleMarker(
+                [-25.505, -49.165],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_d20d0e60f2e1313149690809d7f86a01 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5c51d27969093a44a03457be42d3effa = $(`<div id="html_5c51d27969093a44a03457be42d3effa" style="width: 100.0%; height: 100.0%;"><b>Guatupê</b><br>Zona: Urbana</div>`)[0];
+                popup_d20d0e60f2e1313149690809d7f86a01.setContent(html_5c51d27969093a44a03457be42d3effa);
+            
+        
+
+        circle_marker_34e8243d821dbe9ce2435a51adbe95c0.bindPopup(popup_d20d0e60f2e1313149690809d7f86a01)
+        ;
+
+        
+    
+    
+            var circle_marker_85528ca0640a17203f5d3f2cbd1ca2e2 = L.circleMarker(
+                [-25.532, -49.21],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_0d25f36713dbb061640ee727670b10a7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_53d9d5fadc9f0dc2fac30114a6373254 = $(`<div id="html_53d9d5fadc9f0dc2fac30114a6373254" style="width: 100.0%; height: 100.0%;"><b>Pedro Moro</b><br>Zona: Urbana</div>`)[0];
+                popup_0d25f36713dbb061640ee727670b10a7.setContent(html_53d9d5fadc9f0dc2fac30114a6373254);
+            
+        
+
+        circle_marker_85528ca0640a17203f5d3f2cbd1ca2e2.bindPopup(popup_0d25f36713dbb061640ee727670b10a7)
+        ;
+
+        
+    
+    
+            var circle_marker_15326e900448bcb883fd4a8445bb307d = L.circleMarker(
+                [-25.6, -49.28],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_ec8e0b45cbbb0f74483fbdce7f6316c8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7ad019173986652962c979afa7e2acaa = $(`<div id="html_7ad019173986652962c979afa7e2acaa" style="width: 100.0%; height: 100.0%;"><b>Borda do Campo</b><br>Zona: Rural</div>`)[0];
+                popup_ec8e0b45cbbb0f74483fbdce7f6316c8.setContent(html_7ad019173986652962c979afa7e2acaa);
+            
+        
+
+        circle_marker_15326e900448bcb883fd4a8445bb307d.bindPopup(popup_ec8e0b45cbbb0f74483fbdce7f6316c8)
+        ;
+
+        
+    
+    
+            var circle_marker_835113e784b3f46651bb0b395c224f59 = L.circleMarker(
+                [-25.525, -49.195],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_8460d0160304331cbd77ff905b00f29d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bc8056fc7972014923ae37dabc9c922d = $(`<div id="html_bc8056fc7972014923ae37dabc9c922d" style="width: 100.0%; height: 100.0%;"><b>Independência</b><br>Zona: Urbana</div>`)[0];
+                popup_8460d0160304331cbd77ff905b00f29d.setContent(html_bc8056fc7972014923ae37dabc9c922d);
+            
+        
+
+        circle_marker_835113e784b3f46651bb0b395c224f59.bindPopup(popup_8460d0160304331cbd77ff905b00f29d)
+        ;
+
+        
+    
+    
+            var circle_marker_0451bc7392fc8dcd9c40de1024c0f571 = L.circleMarker(
+                [-25.535, -49.225],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_9486467f8634ae0c8afa068b80556072 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_409935fe376e6041da807bfd38706079 = $(`<div id="html_409935fe376e6041da807bfd38706079" style="width: 100.0%; height: 100.0%;"><b>Del Rey</b><br>Zona: Urbana</div>`)[0];
+                popup_9486467f8634ae0c8afa068b80556072.setContent(html_409935fe376e6041da807bfd38706079);
+            
+        
+
+        circle_marker_0451bc7392fc8dcd9c40de1024c0f571.bindPopup(popup_9486467f8634ae0c8afa068b80556072)
+        ;
+
+        
+    
+    
+            var circle_marker_62b1ac07612a7afb00e6e824d18658f1 = L.circleMarker(
+                [-25.52, -49.18],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_9c202a4f04deeb3a85a1e3bb0c7963be = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_924ee502d9b8e4e563298ca74cfd685d = $(`<div id="html_924ee502d9b8e4e563298ca74cfd685d" style="width: 100.0%; height: 100.0%;"><b>Aristocrata</b><br>Zona: Urbana</div>`)[0];
+                popup_9c202a4f04deeb3a85a1e3bb0c7963be.setContent(html_924ee502d9b8e4e563298ca74cfd685d);
+            
+        
+
+        circle_marker_62b1ac07612a7afb00e6e824d18658f1.bindPopup(popup_9c202a4f04deeb3a85a1e3bb0c7963be)
+        ;
+
+        
+    
+    
+            var circle_marker_83acfad4fc7ae3cf73d03954a2eb2bf9 = L.circleMarker(
+                [-25.55, -49.24],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_ebbff42cb6cc84459334dee918592860 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_aa1c0a26b5dab5cf89dac8c1787f0154 = $(`<div id="html_aa1c0a26b5dab5cf89dac8c1787f0154" style="width: 100.0%; height: 100.0%;"><b>Academia</b><br>Zona: Periurbana</div>`)[0];
+                popup_ebbff42cb6cc84459334dee918592860.setContent(html_aa1c0a26b5dab5cf89dac8c1787f0154);
+            
+        
+
+        circle_marker_83acfad4fc7ae3cf73d03954a2eb2bf9.bindPopup(popup_ebbff42cb6cc84459334dee918592860)
+        ;
+
+        
+    
+    
+            var circle_marker_40453f764906d8150c72357b2298b9ad = L.circleMarker(
+                [-25.548, -49.218],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_b225c8b856824c54eac2168d45b9fcb2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1fab3d18e88b9cf63921ea33e8af7ffe = $(`<div id="html_1fab3d18e88b9cf63921ea33e8af7ffe" style="width: 100.0%; height: 100.0%;"><b>Cotia</b><br>Zona: Urbana</div>`)[0];
+                popup_b225c8b856824c54eac2168d45b9fcb2.setContent(html_1fab3d18e88b9cf63921ea33e8af7ffe);
+            
+        
+
+        circle_marker_40453f764906d8150c72357b2298b9ad.bindPopup(popup_b225c8b856824c54eac2168d45b9fcb2)
+        ;
+
+        
+    
+    
+            var circle_marker_4e051f6052871b6bda389d6f7b7a4ac3 = L.circleMarker(
+                [-25.555, -49.228],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_4be44d391e6fe99b299544425bf06426 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8d5b5ad2e2c02e56b6e87333442b2cc6 = $(`<div id="html_8d5b5ad2e2c02e56b6e87333442b2cc6" style="width: 100.0%; height: 100.0%;"><b>Martinópolis</b><br>Zona: Periurbana</div>`)[0];
+                popup_4be44d391e6fe99b299544425bf06426.setContent(html_8d5b5ad2e2c02e56b6e87333442b2cc6);
+            
+        
+
+        circle_marker_4e051f6052871b6bda389d6f7b7a4ac3.bindPopup(popup_4be44d391e6fe99b299544425bf06426)
+        ;
+
+        
+    
+    
+            var circle_marker_e9489e5393db61e3fa5a0b9d8e40555c = L.circleMarker(
+                [-25.565, -49.255],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_f6b0445476e87381db63a03f5eca1d47 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2c7cf143b19c7db0bdf6bd9a0ec9214f = $(`<div id="html_2c7cf143b19c7db0bdf6bd9a0ec9214f" style="width: 100.0%; height: 100.0%;"><b>Rio Pequeno</b><br>Zona: Rural</div>`)[0];
+                popup_f6b0445476e87381db63a03f5eca1d47.setContent(html_2c7cf143b19c7db0bdf6bd9a0ec9214f);
+            
+        
+
+        circle_marker_e9489e5393db61e3fa5a0b9d8e40555c.bindPopup(popup_f6b0445476e87381db63a03f5eca1d47)
+        ;
+
+        
+    
+    
+            var circle_marker_0026d52db7fbe4559b7f0722194690d4 = L.circleMarker(
+                [-25.575, -49.265],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_c9623680753a6a25466533f821f5bbd9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e2560241d6e5f1b62090b490654c6142 = $(`<div id="html_e2560241d6e5f1b62090b490654c6142" style="width: 100.0%; height: 100.0%;"><b>Roseira</b><br>Zona: Rural</div>`)[0];
+                popup_c9623680753a6a25466533f821f5bbd9.setContent(html_e2560241d6e5f1b62090b490654c6142);
+            
+        
+
+        circle_marker_0026d52db7fbe4559b7f0722194690d4.bindPopup(popup_c9623680753a6a25466533f821f5bbd9)
+        ;
+
+        
+    
+    
+            var circle_marker_a4d092d9dcdddab78d2021a5b86db5fa = L.circleMarker(
+                [-25.61, -49.29],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_9addd1582cec0b2d98b061db01828739 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_011e9862837be53a570cfcb0ab7a82e3 = $(`<div id="html_011e9862837be53a570cfcb0ab7a82e3" style="width: 100.0%; height: 100.0%;"><b>Miringuava</b><br>Zona: Rural</div>`)[0];
+                popup_9addd1582cec0b2d98b061db01828739.setContent(html_011e9862837be53a570cfcb0ab7a82e3);
+            
+        
+
+        circle_marker_a4d092d9dcdddab78d2021a5b86db5fa.bindPopup(popup_9addd1582cec0b2d98b061db01828739)
+        ;
+
+        
+    
+    
+            var circle_marker_2b9e08d61c33600a62cd167e9cf9b38c = L.circleMarker(
+                [-25.62, -49.3],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_3df3320c7ea5f07cd7488d5c27555cc2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b35be208211f5df7fab2e3ce17f6624e = $(`<div id="html_b35be208211f5df7fab2e3ce17f6624e" style="width: 100.0%; height: 100.0%;"><b>Dom Rodrigo</b><br>Zona: Rural</div>`)[0];
+                popup_3df3320c7ea5f07cd7488d5c27555cc2.setContent(html_b35be208211f5df7fab2e3ce17f6624e);
+            
+        
+
+        circle_marker_2b9e08d61c33600a62cd167e9cf9b38c.bindPopup(popup_3df3320c7ea5f07cd7488d5c27555cc2)
+        ;
+
+        
+    
+    
+            var circle_marker_467b61580c46baee682786607d6f469b = L.circleMarker(
+                [-25.59, -49.275],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_38b2aaa47b7425d32d0d933bfa61cec3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_28b51a014af7bb98a4d8205c2fb77560 = $(`<div id="html_28b51a014af7bb98a4d8205c2fb77560" style="width: 100.0%; height: 100.0%;"><b>Jurema</b><br>Zona: Rural</div>`)[0];
+                popup_38b2aaa47b7425d32d0d933bfa61cec3.setContent(html_28b51a014af7bb98a4d8205c2fb77560);
+            
+        
+
+        circle_marker_467b61580c46baee682786607d6f469b.bindPopup(popup_38b2aaa47b7425d32d0d933bfa61cec3)
+        ;
+
+        
+    
+    
+            var circle_marker_c48727477749aacab1c627c70e4af8ff = L.circleMarker(
+                [-25.605, -49.285],
+                {"bubblingMouseEvents": true, "color": "#2E86AB", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#2E86AB", "fillOpacity": 0.5, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 8, "stroke": true, "weight": 3}
+            ).addTo(feature_group_1b15f8512698a9d471fb5cb60d0b4481);
+        
+    
+        var popup_bded12bbf302e8144529b092e4b97689 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2e6a0a1c8fa4dc41346c467e5d861ad2 = $(`<div id="html_2e6a0a1c8fa4dc41346c467e5d861ad2" style="width: 100.0%; height: 100.0%;"><b>Cachoeira</b><br>Zona: Rural</div>`)[0];
+                popup_bded12bbf302e8144529b092e4b97689.setContent(html_2e6a0a1c8fa4dc41346c467e5d861ad2);
+            
+        
+
+        circle_marker_c48727477749aacab1c627c70e4af8ff.bindPopup(popup_bded12bbf302e8144529b092e4b97689)
+        ;
+
+        
+    
+    
+            feature_group_1b15f8512698a9d471fb5cb60d0b4481.addTo(map_6e3fc4d06520ff2e493cffd075e640e5);
+        
+    
+            var feature_group_b5cfdab1669c5b8acdf1b1dbb14cd637 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_cluster_ac6c3e0e4174afa720a2f5100f0ff73b = L.markerClusterGroup(
+                {
+}
+            );
+        
+    
+            var marker_ac4faa61043c76b7f1450d07695b1400 = L.marker(
+                [-25.531, -49.209],
+                {
+}
+            ).addTo(marker_cluster_ac6c3e0e4174afa720a2f5100f0ff73b);
+        
+    
+            var icon_ba14cb5974982eca1156135b902aa65d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_95ffdf046aca0234c0f63edfaf2d8244 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0af02bebd36ad61638a5ea27fafbe463 = $(`<div id="html_0af02bebd36ad61638a5ea27fafbe463" style="width: 100.0%; height: 100.0%;"><b>Shopping São José</b><br>Tipo: Shopping<br>Lojas: 120</div>`)[0];
+                popup_95ffdf046aca0234c0f63edfaf2d8244.setContent(html_0af02bebd36ad61638a5ea27fafbe463);
+            
+        
+
+        marker_ac4faa61043c76b7f1450d07695b1400.bindPopup(popup_95ffdf046aca0234c0f63edfaf2d8244)
+        ;
+
+        
+    
+    
+                marker_ac4faa61043c76b7f1450d07695b1400.setIcon(icon_ba14cb5974982eca1156135b902aa65d);
+            
+    
+            var marker_fbd2bbb1c96866a304bd43c13eb4a0a0 = L.marker(
+                [-25.5175, -49.1755],
+                {
+}
+            ).addTo(marker_cluster_ac6c3e0e4174afa720a2f5100f0ff73b);
+        
+    
+            var icon_2c4c688f17e53d96dd8d62aa3a4d184b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_63f5d11cb68e49eb5612b2b8d8825193 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ee18343222315292349056e86c0dac31 = $(`<div id="html_ee18343222315292349056e86c0dac31" style="width: 100.0%; height: 100.0%;"><b>Centro Comercial Afonso Pena</b><br>Tipo: Centro Comercial<br>Lojas: 45</div>`)[0];
+                popup_63f5d11cb68e49eb5612b2b8d8825193.setContent(html_ee18343222315292349056e86c0dac31);
+            
+        
+
+        marker_fbd2bbb1c96866a304bd43c13eb4a0a0.bindPopup(popup_63f5d11cb68e49eb5612b2b8d8825193)
+        ;
+
+        
+    
+    
+                marker_fbd2bbb1c96866a304bd43c13eb4a0a0.setIcon(icon_2c4c688f17e53d96dd8d62aa3a4d184b);
+            
+    
+            var marker_e867877016899e505bec12a635ded18a = L.marker(
+                [-25.529, -49.207],
+                {
+}
+            ).addTo(marker_cluster_ac6c3e0e4174afa720a2f5100f0ff73b);
+        
+    
+            var icon_60f6f4080927e6ba6261086cbd79ec5a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7994f4ff267e4fb4b00ddd3d43c5817d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4e7adbe1e0c9eb0cd4a8c2c697b8a22e = $(`<div id="html_4e7adbe1e0c9eb0cd4a8c2c697b8a22e" style="width: 100.0%; height: 100.0%;"><b>Mercado Municipal</b><br>Tipo: Mercado<br>Lojas: 80</div>`)[0];
+                popup_7994f4ff267e4fb4b00ddd3d43c5817d.setContent(html_4e7adbe1e0c9eb0cd4a8c2c697b8a22e);
+            
+        
+
+        marker_e867877016899e505bec12a635ded18a.bindPopup(popup_7994f4ff267e4fb4b00ddd3d43c5817d)
+        ;
+
+        
+    
+    
+                marker_e867877016899e505bec12a635ded18a.setIcon(icon_60f6f4080927e6ba6261086cbd79ec5a);
+            
+    
+            var marker_27b67ac701d608b091aefa10987172d8 = L.marker(
+                [-25.5305, -49.208],
+                {
+}
+            ).addTo(marker_cluster_ac6c3e0e4174afa720a2f5100f0ff73b);
+        
+    
+            var icon_32741f97ac7e0cfb2f9f83e99061cd90 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_bb9c20e07edd5ff42d63fcce17aa592f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_16f1ba0fa3d80eb332e2c55546b5cc7a = $(`<div id="html_16f1ba0fa3d80eb332e2c55546b5cc7a" style="width: 100.0%; height: 100.0%;"><b>Av. Rui Barbosa (comércio)</b><br>Tipo: Comércio de Rua<br>Lojas: 200</div>`)[0];
+                popup_bb9c20e07edd5ff42d63fcce17aa592f.setContent(html_16f1ba0fa3d80eb332e2c55546b5cc7a);
+            
+        
+
+        marker_27b67ac701d608b091aefa10987172d8.bindPopup(popup_bb9c20e07edd5ff42d63fcce17aa592f)
+        ;
+
+        
+    
+    
+                marker_27b67ac701d608b091aefa10987172d8.setIcon(icon_32741f97ac7e0cfb2f9f83e99061cd90);
+            
+    
+            var marker_db4f8a67b103dd128b8fa9c0375c8661 = L.marker(
+                [-25.5285, -49.2075],
+                {
+}
+            ).addTo(marker_cluster_ac6c3e0e4174afa720a2f5100f0ff73b);
+        
+    
+            var icon_40a1fd655216381f2ccc22c2b7bc6063 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_93b619018557a92929246cf4a6b81446 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_98b975016f5cc79adb88b78ab31cfd0e = $(`<div id="html_98b975016f5cc79adb88b78ab31cfd0e" style="width: 100.0%; height: 100.0%;"><b>Feira do Produtor</b><br>Tipo: Feira<br>Lojas: 60</div>`)[0];
+                popup_93b619018557a92929246cf4a6b81446.setContent(html_98b975016f5cc79adb88b78ab31cfd0e);
+            
+        
+
+        marker_db4f8a67b103dd128b8fa9c0375c8661.bindPopup(popup_93b619018557a92929246cf4a6b81446)
+        ;
+
+        
+    
+    
+                marker_db4f8a67b103dd128b8fa9c0375c8661.setIcon(icon_40a1fd655216381f2ccc22c2b7bc6063);
+            
+    
+            var marker_4dff4f23baa4c320f6f035a3434b97dd = L.marker(
+                [-25.5195, -49.176],
+                {
+}
+            ).addTo(marker_cluster_ac6c3e0e4174afa720a2f5100f0ff73b);
+        
+    
+            var icon_8e64bd9739874dd4d7af1ab94eb310b7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_89e6ec2ec91fa3f860eb31d205e42cd9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b8132e47dcd4144e928a2f6d3ac1f961 = $(`<div id="html_b8132e47dcd4144e928a2f6d3ac1f961" style="width: 100.0%; height: 100.0%;"><b>Shopping Atuba SJP</b><br>Tipo: Shopping<br>Lojas: 85</div>`)[0];
+                popup_89e6ec2ec91fa3f860eb31d205e42cd9.setContent(html_b8132e47dcd4144e928a2f6d3ac1f961);
+            
+        
+
+        marker_4dff4f23baa4c320f6f035a3434b97dd.bindPopup(popup_89e6ec2ec91fa3f860eb31d205e42cd9)
+        ;
+
+        
+    
+    
+                marker_4dff4f23baa4c320f6f035a3434b97dd.setIcon(icon_8e64bd9739874dd4d7af1ab94eb310b7);
+            
+    
+            var marker_1df3371371b67b1b68a5ee1db8d5b07d = L.marker(
+                [-25.5445, -49.2195],
+                {
+}
+            ).addTo(marker_cluster_ac6c3e0e4174afa720a2f5100f0ff73b);
+        
+    
+            var icon_1b07fbd195eccb0233a000be52bd1ad2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_51743328bc5c7c4a5e61a1bcc274faee = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_663481a12599f5bbc95d9e7ebea2c694 = $(`<div id="html_663481a12599f5bbc95d9e7ebea2c694" style="width: 100.0%; height: 100.0%;"><b>Polo Comercial Costeira</b><br>Tipo: Polo Comercial<br>Lojas: 35</div>`)[0];
+                popup_51743328bc5c7c4a5e61a1bcc274faee.setContent(html_663481a12599f5bbc95d9e7ebea2c694);
+            
+        
+
+        marker_1df3371371b67b1b68a5ee1db8d5b07d.bindPopup(popup_51743328bc5c7c4a5e61a1bcc274faee)
+        ;
+
+        
+    
+    
+                marker_1df3371371b67b1b68a5ee1db8d5b07d.setIcon(icon_1b07fbd195eccb0233a000be52bd1ad2);
+            
+    
+            var marker_e1c81768580c2f2f4789d6db203e92dd = L.marker(
+                [-25.5355, -49.2155],
+                {
+}
+            ).addTo(marker_cluster_ac6c3e0e4174afa720a2f5100f0ff73b);
+        
+    
+            var icon_de33d2a6e9fe66417c261ca43bcfe585 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0e4a00883d623816f716179c95a2551f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5b838ea59d6c97a186d0e4bb06c417b6 = $(`<div id="html_5b838ea59d6c97a186d0e4bb06c417b6" style="width: 100.0%; height: 100.0%;"><b>Centro Empresarial Parque da Fonte</b><br>Tipo: Centro Empresarial<br>Lojas: 50</div>`)[0];
+                popup_0e4a00883d623816f716179c95a2551f.setContent(html_5b838ea59d6c97a186d0e4bb06c417b6);
+            
+        
+
+        marker_e1c81768580c2f2f4789d6db203e92dd.bindPopup(popup_0e4a00883d623816f716179c95a2551f)
+        ;
+
+        
+    
+    
+                marker_e1c81768580c2f2f4789d6db203e92dd.setIcon(icon_de33d2a6e9fe66417c261ca43bcfe585);
+            
+    
+            var marker_906757c3d882590f919a4a01d40d958e = L.marker(
+                [-25.5298, -49.2085],
+                {
+}
+            ).addTo(marker_cluster_ac6c3e0e4174afa720a2f5100f0ff73b);
+        
+    
+            var icon_e15eaeb7d0b6b332d9f98b6d18041089 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_01246eae4d50b269719ae0c028d3c70c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_4043b67ad67619809751180713334718 = $(`<div id="html_4043b67ad67619809751180713334718" style="width: 100.0%; height: 100.0%;"><b>Rua XV de Novembro (comércio)</b><br>Tipo: Comércio de Rua<br>Lojas: 150</div>`)[0];
+                popup_01246eae4d50b269719ae0c028d3c70c.setContent(html_4043b67ad67619809751180713334718);
+            
+        
+
+        marker_906757c3d882590f919a4a01d40d958e.bindPopup(popup_01246eae4d50b269719ae0c028d3c70c)
+        ;
+
+        
+    
+    
+                marker_906757c3d882590f919a4a01d40d958e.setIcon(icon_e15eaeb7d0b6b332d9f98b6d18041089);
+            
+    
+            var marker_7604f3e6b38ba8e163e5f124c972613f = L.marker(
+                [-25.561, -49.251],
+                {
+}
+            ).addTo(marker_cluster_ac6c3e0e4174afa720a2f5100f0ff73b);
+        
+    
+            var icon_45013eb986be63bc20df52ea4890a885 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b3106188721313a2eed0b0d243277b41 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3edf6f9fc7cda023d91b508db058970c = $(`<div id="html_3edf6f9fc7cda023d91b508db058970c" style="width: 100.0%; height: 100.0%;"><b>Polo Industrial São Marcos</b><br>Tipo: Polo Industrial<br>Lojas: 25</div>`)[0];
+                popup_b3106188721313a2eed0b0d243277b41.setContent(html_3edf6f9fc7cda023d91b508db058970c);
+            
+        
+
+        marker_7604f3e6b38ba8e163e5f124c972613f.bindPopup(popup_b3106188721313a2eed0b0d243277b41)
+        ;
+
+        
+    
+    
+                marker_7604f3e6b38ba8e163e5f124c972613f.setIcon(icon_45013eb986be63bc20df52ea4890a885);
+            
+    
+            var marker_c73a6fdaeb3b6195b0c59c9407832714 = L.marker(
+                [-25.5055, -49.166],
+                {
+}
+            ).addTo(marker_cluster_ac6c3e0e4174afa720a2f5100f0ff73b);
+        
+    
+            var icon_96e6d3f06c306db6629e59af0fff9244 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_7c20f0fbf01ae115294d8c3b0d118e44 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_19e8a5a99dd4009dba93293b728010ad = $(`<div id="html_19e8a5a99dd4009dba93293b728010ad" style="width: 100.0%; height: 100.0%;"><b>Zona Comercial Guatupê</b><br>Tipo: Zona Comercial<br>Lojas: 30</div>`)[0];
+                popup_7c20f0fbf01ae115294d8c3b0d118e44.setContent(html_19e8a5a99dd4009dba93293b728010ad);
+            
+        
+
+        marker_c73a6fdaeb3b6195b0c59c9407832714.bindPopup(popup_7c20f0fbf01ae115294d8c3b0d118e44)
+        ;
+
+        
+    
+    
+                marker_c73a6fdaeb3b6195b0c59c9407832714.setIcon(icon_96e6d3f06c306db6629e59af0fff9244);
+            
+    
+            var marker_9916b1f84655ca6e08b08cac1a3a527f = L.marker(
+                [-25.5215, -49.1905],
+                {
+}
+            ).addTo(marker_cluster_ac6c3e0e4174afa720a2f5100f0ff73b);
+        
+    
+            var icon_492631aa0b671e6488a7b33e4e7497e8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_633e6a002bdfec502bcfc43852c4f4b5 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7a295a368399224237e733ac757d8865 = $(`<div id="html_7a295a368399224237e733ac757d8865" style="width: 100.0%; height: 100.0%;"><b>Centro Comercial Cruzeiro</b><br>Tipo: Centro Comercial<br>Lojas: 40</div>`)[0];
+                popup_633e6a002bdfec502bcfc43852c4f4b5.setContent(html_7a295a368399224237e733ac757d8865);
+            
+        
+
+        marker_9916b1f84655ca6e08b08cac1a3a527f.bindPopup(popup_633e6a002bdfec502bcfc43852c4f4b5)
+        ;
+
+        
+    
+    
+                marker_9916b1f84655ca6e08b08cac1a3a527f.setIcon(icon_492631aa0b671e6488a7b33e4e7497e8);
+            
+    
+            var marker_f8e76e12dea6c9ad7645e218e50e9d57 = L.marker(
+                [-25.532, -49.2095],
+                {
+}
+            ).addTo(marker_cluster_ac6c3e0e4174afa720a2f5100f0ff73b);
+        
+    
+            var icon_0f8bc81182ea6e26d026188f608a8ec0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_31134194bfc306b9855dabd2fca8e37f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_37fc6e51f85a25c077b5935f7670177b = $(`<div id="html_37fc6e51f85a25c077b5935f7670177b" style="width: 100.0%; height: 100.0%;"><b>Hipermercado Condor Centro</b><br>Tipo: Supermercado<br>Lojas: 1</div>`)[0];
+                popup_31134194bfc306b9855dabd2fca8e37f.setContent(html_37fc6e51f85a25c077b5935f7670177b);
+            
+        
+
+        marker_f8e76e12dea6c9ad7645e218e50e9d57.bindPopup(popup_31134194bfc306b9855dabd2fca8e37f)
+        ;
+
+        
+    
+    
+                marker_f8e76e12dea6c9ad7645e218e50e9d57.setIcon(icon_0f8bc81182ea6e26d026188f608a8ec0);
+            
+    
+            var marker_e35449298b6696fc32268c45ce384b07 = L.marker(
+                [-25.5185, -49.1745],
+                {
+}
+            ).addTo(marker_cluster_ac6c3e0e4174afa720a2f5100f0ff73b);
+        
+    
+            var icon_f7bd8a3a6dea38e3a036f4d8e53a81e5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a6775cb99d5fb3b240e6d2555630a8af = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5147e0dfd62b9006a06b270ecca0f394 = $(`<div id="html_5147e0dfd62b9006a06b270ecca0f394" style="width: 100.0%; height: 100.0%;"><b>Supermercado Muffato Afonso Pena</b><br>Tipo: Supermercado<br>Lojas: 1</div>`)[0];
+                popup_a6775cb99d5fb3b240e6d2555630a8af.setContent(html_5147e0dfd62b9006a06b270ecca0f394);
+            
+        
+
+        marker_e35449298b6696fc32268c45ce384b07.bindPopup(popup_a6775cb99d5fb3b240e6d2555630a8af)
+        ;
+
+        
+    
+    
+                marker_e35449298b6696fc32268c45ce384b07.setIcon(icon_f7bd8a3a6dea38e3a036f4d8e53a81e5);
+            
+    
+            var marker_17ac68e22a6151d610ccb3f73b48b4e3 = L.marker(
+                [-25.54, -49.221],
+                {
+}
+            ).addTo(marker_cluster_ac6c3e0e4174afa720a2f5100f0ff73b);
+        
+    
+            var icon_ae410d334e1a7da8654e6bb80a021562 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "blue",
+  "iconColor": "white",
+  "icon": "shopping-cart",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_1778a902e7c119565aa15df9ad833425 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_45a17a2cd248ea6e0be36671c0c65ffd = $(`<div id="html_45a17a2cd248ea6e0be36671c0c65ffd" style="width: 100.0%; height: 100.0%;"><b>Atacadão São José</b><br>Tipo: Atacado<br>Lojas: 1</div>`)[0];
+                popup_1778a902e7c119565aa15df9ad833425.setContent(html_45a17a2cd248ea6e0be36671c0c65ffd);
+            
+        
+
+        marker_17ac68e22a6151d610ccb3f73b48b4e3.bindPopup(popup_1778a902e7c119565aa15df9ad833425)
+        ;
+
+        
+    
+    
+                marker_17ac68e22a6151d610ccb3f73b48b4e3.setIcon(icon_ae410d334e1a7da8654e6bb80a021562);
+            
+    
+            marker_cluster_ac6c3e0e4174afa720a2f5100f0ff73b.addTo(feature_group_b5cfdab1669c5b8acdf1b1dbb14cd637);
+        
+    
+            feature_group_b5cfdab1669c5b8acdf1b1dbb14cd637.addTo(map_6e3fc4d06520ff2e493cffd075e640e5);
+        
+    
+            var feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_87a352e00a85e30758ffbc0451041e23 = L.marker(
+                [-25.53, -49.2088],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_5e615a9791476b2f7dd8e3360e0e87c9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "hospital-o",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_26ade00c67384d78096bf38b82514394 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bcc7c1246f3c5635f8bb007affff6d43 = $(`<div id="html_bcc7c1246f3c5635f8bb007affff6d43" style="width: 100.0%; height: 100.0%;"><b>Hospital Municipal</b><br>Tipo: Hospital</div>`)[0];
+                popup_26ade00c67384d78096bf38b82514394.setContent(html_bcc7c1246f3c5635f8bb007affff6d43);
+            
+        
+
+        marker_87a352e00a85e30758ffbc0451041e23.bindPopup(popup_26ade00c67384d78096bf38b82514394)
+        ;
+
+        
+    
+    
+                marker_87a352e00a85e30758ffbc0451041e23.setIcon(icon_5e615a9791476b2f7dd8e3360e0e87c9);
+            
+    
+            var marker_7119ecd452516f9a0a87b350a596b54e = L.marker(
+                [-25.5178, -49.1752],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_db4749b7d6c60fde08544cc6aa558abf = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "hospital-o",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_59a44852532532ac2b7fe87d1a098b8c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_69d98e9756bc17e7c0cab2244fe41244 = $(`<div id="html_69d98e9756bc17e7c0cab2244fe41244" style="width: 100.0%; height: 100.0%;"><b>Hospital Costantini</b><br>Tipo: Hospital</div>`)[0];
+                popup_59a44852532532ac2b7fe87d1a098b8c.setContent(html_69d98e9756bc17e7c0cab2244fe41244);
+            
+        
+
+        marker_7119ecd452516f9a0a87b350a596b54e.bindPopup(popup_59a44852532532ac2b7fe87d1a098b8c)
+        ;
+
+        
+    
+    
+                marker_7119ecd452516f9a0a87b350a596b54e.setIcon(icon_db4749b7d6c60fde08544cc6aa558abf);
+            
+    
+            var marker_a3d083dd07a230d2fea20aa6793aec29 = L.marker(
+                [-25.5185, -49.1748],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_c7135b8360776a10f8872c6ceb020b1c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "hospital-o",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_e6a1d26d984cc0e56e98b4b0428019cb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bf09f461b98457424d762934c64d396b = $(`<div id="html_bf09f461b98457424d762934c64d396b" style="width: 100.0%; height: 100.0%;"><b>Hospital Attílio Talamini</b><br>Tipo: Hospital</div>`)[0];
+                popup_e6a1d26d984cc0e56e98b4b0428019cb.setContent(html_bf09f461b98457424d762934c64d396b);
+            
+        
+
+        marker_a3d083dd07a230d2fea20aa6793aec29.bindPopup(popup_e6a1d26d984cc0e56e98b4b0428019cb)
+        ;
+
+        
+    
+    
+                marker_a3d083dd07a230d2fea20aa6793aec29.setIcon(icon_c7135b8360776a10f8872c6ceb020b1c);
+            
+    
+            var marker_9334f56e65924067ba91cf3ea3220283 = L.marker(
+                [-25.5182, -49.1758],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_cc9fcb6ee41669d3f476ee575aa6b119 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "ambulance",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_2d8e789814c292413806e948afdaa91a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_45bef2999cc8778881a7043e5bcda51d = $(`<div id="html_45bef2999cc8778881a7043e5bcda51d" style="width: 100.0%; height: 100.0%;"><b>UPA Afonso Pena</b><br>Tipo: UPA</div>`)[0];
+                popup_2d8e789814c292413806e948afdaa91a.setContent(html_45bef2999cc8778881a7043e5bcda51d);
+            
+        
+
+        marker_9334f56e65924067ba91cf3ea3220283.bindPopup(popup_2d8e789814c292413806e948afdaa91a)
+        ;
+
+        
+    
+    
+                marker_9334f56e65924067ba91cf3ea3220283.setIcon(icon_cc9fcb6ee41669d3f476ee575aa6b119);
+            
+    
+            var marker_2c1ab8299f331a0804a2fe7baf9ba921 = L.marker(
+                [-25.5295, -49.2082],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_21fc9c294954560c29239f609f3dada0 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "ambulance",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9875d74271aab349c23b3cc9f6a20fe6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6040ddc89b21d7670f741ff0174843c3 = $(`<div id="html_6040ddc89b21d7670f741ff0174843c3" style="width: 100.0%; height: 100.0%;"><b>UPA Centro</b><br>Tipo: UPA</div>`)[0];
+                popup_9875d74271aab349c23b3cc9f6a20fe6.setContent(html_6040ddc89b21d7670f741ff0174843c3);
+            
+        
+
+        marker_2c1ab8299f331a0804a2fe7baf9ba921.bindPopup(popup_9875d74271aab349c23b3cc9f6a20fe6)
+        ;
+
+        
+    
+    
+                marker_2c1ab8299f331a0804a2fe7baf9ba921.setIcon(icon_21fc9c294954560c29239f609f3dada0);
+            
+    
+            var marker_a9d44f244363a7d2f61643cc87114776 = L.marker(
+                [-25.5605, -49.2505],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_eb03cef240d253622576884d1d8465ff = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "ambulance",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3126bc896c72dd082b8046dd2ea184ed = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_87c9c808436aaae9ed62333ea6c14bcb = $(`<div id="html_87c9c808436aaae9ed62333ea6c14bcb" style="width: 100.0%; height: 100.0%;"><b>UPA São Marcos</b><br>Tipo: UPA</div>`)[0];
+                popup_3126bc896c72dd082b8046dd2ea184ed.setContent(html_87c9c808436aaae9ed62333ea6c14bcb);
+            
+        
+
+        marker_a9d44f244363a7d2f61643cc87114776.bindPopup(popup_3126bc896c72dd082b8046dd2ea184ed)
+        ;
+
+        
+    
+    
+                marker_a9d44f244363a7d2f61643cc87114776.setIcon(icon_eb03cef240d253622576884d1d8465ff);
+            
+    
+            var marker_70fffb8ebb2ba04719d14968b413a61a = L.marker(
+                [-25.5348, -49.2148],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_8d1c4539c01adbf6e1fe12fad15bed84 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "medkit",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_6a06f9fd5168fff53cd779acf70718f3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b40e6c501f0ed6fd589183be6299ec6c = $(`<div id="html_b40e6c501f0ed6fd589183be6299ec6c" style="width: 100.0%; height: 100.0%;"><b>UBS Parque da Fonte</b><br>Tipo: UBS</div>`)[0];
+                popup_6a06f9fd5168fff53cd779acf70718f3.setContent(html_b40e6c501f0ed6fd589183be6299ec6c);
+            
+        
+
+        marker_70fffb8ebb2ba04719d14968b413a61a.bindPopup(popup_6a06f9fd5168fff53cd779acf70718f3)
+        ;
+
+        
+    
+    
+                marker_70fffb8ebb2ba04719d14968b413a61a.setIcon(icon_8d1c4539c01adbf6e1fe12fad15bed84);
+            
+    
+            var marker_38d94968fc7346e7312fd3db6593a19d = L.marker(
+                [-25.5275, -49.2048],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_2bcacc81aa2a1c6291a06aa3eb620373 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "medkit",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_29d56092b28e27e7c3cba4b81b261be3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_a6b1926171223e073059300f9a4dc3e3 = $(`<div id="html_a6b1926171223e073059300f9a4dc3e3" style="width: 100.0%; height: 100.0%;"><b>UBS Quississana</b><br>Tipo: UBS</div>`)[0];
+                popup_29d56092b28e27e7c3cba4b81b261be3.setContent(html_a6b1926171223e073059300f9a4dc3e3);
+            
+        
+
+        marker_38d94968fc7346e7312fd3db6593a19d.bindPopup(popup_29d56092b28e27e7c3cba4b81b261be3)
+        ;
+
+        
+    
+    
+                marker_38d94968fc7346e7312fd3db6593a19d.setIcon(icon_2bcacc81aa2a1c6291a06aa3eb620373);
+            
+    
+            var marker_a1f1deddcef0ae7baca3a434c9844e02 = L.marker(
+                [-25.5598, -49.2498],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_0b74871dfe96004c89910da020176718 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "medkit",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cf4ec6bdeae5c19964fba9812e734c4c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8722f000b35c4eb3c1c98499572f20d9 = $(`<div id="html_8722f000b35c4eb3c1c98499572f20d9" style="width: 100.0%; height: 100.0%;"><b>UBS São Marcos</b><br>Tipo: UBS</div>`)[0];
+                popup_cf4ec6bdeae5c19964fba9812e734c4c.setContent(html_8722f000b35c4eb3c1c98499572f20d9);
+            
+        
+
+        marker_a1f1deddcef0ae7baca3a434c9844e02.bindPopup(popup_cf4ec6bdeae5c19964fba9812e734c4c)
+        ;
+
+        
+    
+    
+                marker_a1f1deddcef0ae7baca3a434c9844e02.setIcon(icon_0b74871dfe96004c89910da020176718);
+            
+    
+            var marker_a3d472f90ad9aa06fccd2f037a2ce11a = L.marker(
+                [-25.5188, -49.1748],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_66eaf0115d3dfbc8a0b992669e42d167 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "medkit",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_448ba0881804d620cfe14769250df4d4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_cbdf5517f0f1f27abcb01b266dd7ca9a = $(`<div id="html_cbdf5517f0f1f27abcb01b266dd7ca9a" style="width: 100.0%; height: 100.0%;"><b>UBS Afonso Pena</b><br>Tipo: UBS</div>`)[0];
+                popup_448ba0881804d620cfe14769250df4d4.setContent(html_cbdf5517f0f1f27abcb01b266dd7ca9a);
+            
+        
+
+        marker_a3d472f90ad9aa06fccd2f037a2ce11a.bindPopup(popup_448ba0881804d620cfe14769250df4d4)
+        ;
+
+        
+    
+    
+                marker_a3d472f90ad9aa06fccd2f037a2ce11a.setIcon(icon_66eaf0115d3dfbc8a0b992669e42d167);
+            
+    
+            var marker_86808022bfcf1ce124b32b379772b0b4 = L.marker(
+                [-25.5418, -49.2348],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_50459ef95feb3388a66d51168021f1f1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "medkit",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d701e63bf6aede44dbf02502d3173128 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d9e1836f705b01d33c038e56eb954e6c = $(`<div id="html_d9e1836f705b01d33c038e56eb954e6c" style="width: 100.0%; height: 100.0%;"><b>UBS Cidade Jardim</b><br>Tipo: UBS</div>`)[0];
+                popup_d701e63bf6aede44dbf02502d3173128.setContent(html_d9e1836f705b01d33c038e56eb954e6c);
+            
+        
+
+        marker_86808022bfcf1ce124b32b379772b0b4.bindPopup(popup_d701e63bf6aede44dbf02502d3173128)
+        ;
+
+        
+    
+    
+                marker_86808022bfcf1ce124b32b379772b0b4.setIcon(icon_50459ef95feb3388a66d51168021f1f1);
+            
+    
+            var marker_677186d9ce8b16cdf13b86017b9ea7ee = L.marker(
+                [-25.5048, -49.1648],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_42d8e43f50fc9313e00fc1dcb0dab509 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "medkit",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_81d75c24f6db34b18a2690c866dab480 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c9b82530152a940208f055f6e3a20273 = $(`<div id="html_c9b82530152a940208f055f6e3a20273" style="width: 100.0%; height: 100.0%;"><b>UBS Guatupê</b><br>Tipo: UBS</div>`)[0];
+                popup_81d75c24f6db34b18a2690c866dab480.setContent(html_c9b82530152a940208f055f6e3a20273);
+            
+        
+
+        marker_677186d9ce8b16cdf13b86017b9ea7ee.bindPopup(popup_81d75c24f6db34b18a2690c866dab480)
+        ;
+
+        
+    
+    
+                marker_677186d9ce8b16cdf13b86017b9ea7ee.setIcon(icon_42d8e43f50fc9313e00fc1dcb0dab509);
+            
+    
+            var marker_8f3331a2c8bb1d176c5d6ba8262e6c23 = L.marker(
+                [-25.5448, -49.2198],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_43132013561eeec09e2306450d14cfa8 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "medkit",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b5da78b76559c81a871abc75823b1202 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b91ac0123eaf6033b3077d02c3a71a6c = $(`<div id="html_b91ac0123eaf6033b3077d02c3a71a6c" style="width: 100.0%; height: 100.0%;"><b>UBS Costeira</b><br>Tipo: UBS</div>`)[0];
+                popup_b5da78b76559c81a871abc75823b1202.setContent(html_b91ac0123eaf6033b3077d02c3a71a6c);
+            
+        
+
+        marker_8f3331a2c8bb1d176c5d6ba8262e6c23.bindPopup(popup_b5da78b76559c81a871abc75823b1202)
+        ;
+
+        
+    
+    
+                marker_8f3331a2c8bb1d176c5d6ba8262e6c23.setIcon(icon_43132013561eeec09e2306450d14cfa8);
+            
+    
+            var marker_3024fd4fafa1968b5a71bf31f0f098d2 = L.marker(
+                [-25.5218, -49.1898],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_ffac6d2d0ffe24b51b3953df3b537e2a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "medkit",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d5c622fb7751044530eff67725234404 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_dc8854fa3bb4a73771ad834b7148a41e = $(`<div id="html_dc8854fa3bb4a73771ad834b7148a41e" style="width: 100.0%; height: 100.0%;"><b>UBS Cruzeiro</b><br>Tipo: UBS</div>`)[0];
+                popup_d5c622fb7751044530eff67725234404.setContent(html_dc8854fa3bb4a73771ad834b7148a41e);
+            
+        
+
+        marker_3024fd4fafa1968b5a71bf31f0f098d2.bindPopup(popup_d5c622fb7751044530eff67725234404)
+        ;
+
+        
+    
+    
+                marker_3024fd4fafa1968b5a71bf31f0f098d2.setIcon(icon_ffac6d2d0ffe24b51b3953df3b537e2a);
+            
+    
+            var marker_c056f38dac305422d7d1c81e165972eb = L.marker(
+                [-25.5305, -49.2078],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_442b8f1209ca52f892c6255858f4e2c9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "medkit",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_467db362157241abad200787b5029e30 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5580b36d1006cee8f3d247f5151e92e9 = $(`<div id="html_5580b36d1006cee8f3d247f5151e92e9" style="width: 100.0%; height: 100.0%;"><b>UBS Centro</b><br>Tipo: UBS</div>`)[0];
+                popup_467db362157241abad200787b5029e30.setContent(html_5580b36d1006cee8f3d247f5151e92e9);
+            
+        
+
+        marker_c056f38dac305422d7d1c81e165972eb.bindPopup(popup_467db362157241abad200787b5029e30)
+        ;
+
+        
+    
+    
+                marker_c056f38dac305422d7d1c81e165972eb.setIcon(icon_442b8f1209ca52f892c6255858f4e2c9);
+            
+    
+            var marker_01aa35790514f9f1d537967db42c8ade = L.marker(
+                [-25.5308, -49.2092],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_5d5e35d015bc97b23bc60440af2d1ed5 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "heartbeat",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_58f13dddd9dbc1e14dd46d84731af941 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f2556481e9ebdda15610e31acb020daa = $(`<div id="html_f2556481e9ebdda15610e31acb020daa" style="width: 100.0%; height: 100.0%;"><b>CAPS I</b><br>Tipo: CAPS</div>`)[0];
+                popup_58f13dddd9dbc1e14dd46d84731af941.setContent(html_f2556481e9ebdda15610e31acb020daa);
+            
+        
+
+        marker_01aa35790514f9f1d537967db42c8ade.bindPopup(popup_58f13dddd9dbc1e14dd46d84731af941)
+        ;
+
+        
+    
+    
+                marker_01aa35790514f9f1d537967db42c8ade.setIcon(icon_5d5e35d015bc97b23bc60440af2d1ed5);
+            
+    
+            var marker_ae5662e17640412a63ee167c321c85dc = L.marker(
+                [-25.5312, -49.2095],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_15c0d2f42318f9a30be362e3c21fb974 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "heartbeat",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_71075299853392465679ebc0eb4b4d65 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2afed19715b2529e34f3f7764b40300b = $(`<div id="html_2afed19715b2529e34f3f7764b40300b" style="width: 100.0%; height: 100.0%;"><b>CAPS II</b><br>Tipo: CAPS</div>`)[0];
+                popup_71075299853392465679ebc0eb4b4d65.setContent(html_2afed19715b2529e34f3f7764b40300b);
+            
+        
+
+        marker_ae5662e17640412a63ee167c321c85dc.bindPopup(popup_71075299853392465679ebc0eb4b4d65)
+        ;
+
+        
+    
+    
+                marker_ae5662e17640412a63ee167c321c85dc.setIcon(icon_15c0d2f42318f9a30be362e3c21fb974);
+            
+    
+            var marker_4aac0f9bfa02e5e3a16f1123c322b2ae = L.marker(
+                [-25.5315, -49.2098],
+                {
+}
+            ).addTo(feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3);
+        
+    
+            var icon_10a4f3a445da41336ba66743592d352d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "purple",
+  "iconColor": "white",
+  "icon": "heartbeat",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_c7d6ba42494ac0ee3ff979fd93544efe = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_bbb3531c391ec35f3e5a82d21b185b62 = $(`<div id="html_bbb3531c391ec35f3e5a82d21b185b62" style="width: 100.0%; height: 100.0%;"><b>CAPS AD</b><br>Tipo: CAPS</div>`)[0];
+                popup_c7d6ba42494ac0ee3ff979fd93544efe.setContent(html_bbb3531c391ec35f3e5a82d21b185b62);
+            
+        
+
+        marker_4aac0f9bfa02e5e3a16f1123c322b2ae.bindPopup(popup_c7d6ba42494ac0ee3ff979fd93544efe)
+        ;
+
+        
+    
+    
+                marker_4aac0f9bfa02e5e3a16f1123c322b2ae.setIcon(icon_10a4f3a445da41336ba66743592d352d);
+            
+    
+            feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3.addTo(map_6e3fc4d06520ff2e493cffd075e640e5);
+        
+    
+            var feature_group_7f831f84f2b656f2778ca627090a1558 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var marker_874c23c7746a97a3ee633e29d54f2626 = L.marker(
+                [-25.508, -49.168],
+                {
+}
+            ).addTo(feature_group_7f831f84f2b656f2778ca627090a1558);
+        
+    
+            var icon_e61ce6abd40658e974d7b22c8f5ce96a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_96a66c4ae27374729e32d00228a10ddc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_8945868e5678f78885308ad73bdffc29 = $(`<div id="html_8945868e5678f78885308ad73bdffc29" style="width: 100.0%; height: 100.0%;"><b>Renault do Brasil (Complexo Ayrton Senna)</b><br>Setor: Automotiva<br>Empregados: 7,500<br>Área: 250 ha</div>`)[0];
+                popup_96a66c4ae27374729e32d00228a10ddc.setContent(html_8945868e5678f78885308ad73bdffc29);
+            
+        
+
+        marker_874c23c7746a97a3ee633e29d54f2626.bindPopup(popup_96a66c4ae27374729e32d00228a10ddc)
+        ;
+
+        
+    
+    
+                marker_874c23c7746a97a3ee633e29d54f2626.setIcon(icon_e61ce6abd40658e974d7b22c8f5ce96a);
+            
+    
+            var marker_0451173fbfc245a7da195028ae19dc4a = L.marker(
+                [-25.512, -49.172],
+                {
+}
+            ).addTo(feature_group_7f831f84f2b656f2778ca627090a1558);
+        
+    
+            var icon_50897944ec43bb061a580850d98420f1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d28ba3f45b6f2b8f455931be3e0b5466 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_e4b619ce3d3c96b0939c99bf9c6ff9f2 = $(`<div id="html_e4b619ce3d3c96b0939c99bf9c6ff9f2" style="width: 100.0%; height: 100.0%;"><b>Audi do Brasil</b><br>Setor: Automotiva<br>Empregados: 1,200<br>Área: 45 ha</div>`)[0];
+                popup_d28ba3f45b6f2b8f455931be3e0b5466.setContent(html_e4b619ce3d3c96b0939c99bf9c6ff9f2);
+            
+        
+
+        marker_0451173fbfc245a7da195028ae19dc4a.bindPopup(popup_d28ba3f45b6f2b8f455931be3e0b5466)
+        ;
+
+        
+    
+    
+                marker_0451173fbfc245a7da195028ae19dc4a.setIcon(icon_50897944ec43bb061a580850d98420f1);
+            
+    
+            var marker_ef22f029cbbcbe24a170108e1b2501fd = L.marker(
+                [-25.525, -49.203],
+                {
+}
+            ).addTo(feature_group_7f831f84f2b656f2778ca627090a1558);
+        
+    
+            var icon_cf90e933c427a17600280798c0b070ea = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_779d706a9a804b1b95e08310359b1854 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_5aea05d799aeb5906536233071a7e07c = $(`<div id="html_5aea05d799aeb5906536233071a7e07c" style="width: 100.0%; height: 100.0%;"><b>O Boticário (Fábrica)</b><br>Setor: Cosméticos<br>Empregados: 3,500<br>Área: 80 ha</div>`)[0];
+                popup_779d706a9a804b1b95e08310359b1854.setContent(html_5aea05d799aeb5906536233071a7e07c);
+            
+        
+
+        marker_ef22f029cbbcbe24a170108e1b2501fd.bindPopup(popup_779d706a9a804b1b95e08310359b1854)
+        ;
+
+        
+    
+    
+                marker_ef22f029cbbcbe24a170108e1b2501fd.setIcon(icon_cf90e933c427a17600280798c0b070ea);
+            
+    
+            var marker_1ce1d2bba8dfba23e96621b851f29fb3 = L.marker(
+                [-25.538, -49.218],
+                {
+}
+            ).addTo(feature_group_7f831f84f2b656f2778ca627090a1558);
+        
+    
+            var icon_268a15591ea044baed44352cf3a9ce47 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fabebb1382766f696c72b0e7918d8e1f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6aa0a46dd3ce936781a0e9df2c762a38 = $(`<div id="html_6aa0a46dd3ce936781a0e9df2c762a38" style="width: 100.0%; height: 100.0%;"><b>Grupo Leclair Cosméticos</b><br>Setor: Cosméticos<br>Empregados: 800<br>Área: 15 ha</div>`)[0];
+                popup_fabebb1382766f696c72b0e7918d8e1f.setContent(html_6aa0a46dd3ce936781a0e9df2c762a38);
+            
+        
+
+        marker_1ce1d2bba8dfba23e96621b851f29fb3.bindPopup(popup_fabebb1382766f696c72b0e7918d8e1f)
+        ;
+
+        
+    
+    
+                marker_1ce1d2bba8dfba23e96621b851f29fb3.setIcon(icon_268a15591ea044baed44352cf3a9ce47);
+            
+    
+            var marker_2fb60f679840c329bfe40a93a9c58f51 = L.marker(
+                [-25.561, -49.251],
+                {
+}
+            ).addTo(feature_group_7f831f84f2b656f2778ca627090a1558);
+        
+    
+            var icon_43314ebd77a6a8424fb4a460fa43085a = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9610a6e96b1e695d2ab66e2e07387a72 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f68485a54d05d60505838fa63dd14fea = $(`<div id="html_f68485a54d05d60505838fa63dd14fea" style="width: 100.0%; height: 100.0%;"><b>Polo Industrial São Marcos</b><br>Setor: Misto<br>Empregados: 2,500<br>Área: 120 ha</div>`)[0];
+                popup_9610a6e96b1e695d2ab66e2e07387a72.setContent(html_f68485a54d05d60505838fa63dd14fea);
+            
+        
+
+        marker_2fb60f679840c329bfe40a93a9c58f51.bindPopup(popup_9610a6e96b1e695d2ab66e2e07387a72)
+        ;
+
+        
+    
+    
+                marker_2fb60f679840c329bfe40a93a9c58f51.setIcon(icon_43314ebd77a6a8424fb4a460fa43085a);
+            
+    
+            var marker_21dddc6750f24569f7793af4cd5f2ec9 = L.marker(
+                [-25.505, -49.164],
+                {
+}
+            ).addTo(feature_group_7f831f84f2b656f2778ca627090a1558);
+        
+    
+            var icon_e6a23e78bebc4f91ab37341fca15d3da = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_39dce82044da9146e4808b67ea8f2d45 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7d138c0f38280faed30133e2e88719a4 = $(`<div id="html_7d138c0f38280faed30133e2e88719a4" style="width: 100.0%; height: 100.0%;"><b>Polo Industrial Guatupê</b><br>Setor: Misto<br>Empregados: 1,800<br>Área: 85 ha</div>`)[0];
+                popup_39dce82044da9146e4808b67ea8f2d45.setContent(html_7d138c0f38280faed30133e2e88719a4);
+            
+        
+
+        marker_21dddc6750f24569f7793af4cd5f2ec9.bindPopup(popup_39dce82044da9146e4808b67ea8f2d45)
+        ;
+
+        
+    
+    
+                marker_21dddc6750f24569f7793af4cd5f2ec9.setIcon(icon_e6a23e78bebc4f91ab37341fca15d3da);
+            
+    
+            var marker_50385fa08b25ce8bbdb5f57fbad928c4 = L.marker(
+                [-25.601, -49.28],
+                {
+}
+            ).addTo(feature_group_7f831f84f2b656f2778ca627090a1558);
+        
+    
+            var icon_5f5ff421a3f6f7be413fd0552c9c196c = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_fe8f344ca09185f9a2067dc38b5ff3bb = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ec4e26fc3eea872c2fcd19b612b83417 = $(`<div id="html_ec4e26fc3eea872c2fcd19b612b83417" style="width: 100.0%; height: 100.0%;"><b>Zona Industrial Borda do Campo</b><br>Setor: Industrial<br>Empregados: 1,200<br>Área: 200 ha</div>`)[0];
+                popup_fe8f344ca09185f9a2067dc38b5ff3bb.setContent(html_ec4e26fc3eea872c2fcd19b612b83417);
+            
+        
+
+        marker_50385fa08b25ce8bbdb5f57fbad928c4.bindPopup(popup_fe8f344ca09185f9a2067dc38b5ff3bb)
+        ;
+
+        
+    
+    
+                marker_50385fa08b25ce8bbdb5f57fbad928c4.setIcon(icon_5f5ff421a3f6f7be413fd0552c9c196c);
+            
+    
+            var marker_1386e920d951e5ed2fef8825fd8f23ae = L.marker(
+                [-25.516, -49.17],
+                {
+}
+            ).addTo(feature_group_7f831f84f2b656f2778ca627090a1558);
+        
+    
+            var icon_90c4786524a9c7470a8440073ecd6741 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_791db6567ef4ad8285873bc9a7501911 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1f0d797428d9b68125fcc84651be7c2a = $(`<div id="html_1f0d797428d9b68125fcc84651be7c2a" style="width: 100.0%; height: 100.0%;"><b>Polo Logístico Aeroporto</b><br>Setor: Logística<br>Empregados: 3,000<br>Área: 150 ha</div>`)[0];
+                popup_791db6567ef4ad8285873bc9a7501911.setContent(html_1f0d797428d9b68125fcc84651be7c2a);
+            
+        
+
+        marker_1386e920d951e5ed2fef8825fd8f23ae.bindPopup(popup_791db6567ef4ad8285873bc9a7501911)
+        ;
+
+        
+    
+    
+                marker_1386e920d951e5ed2fef8825fd8f23ae.setIcon(icon_90c4786524a9c7470a8440073ecd6741);
+            
+    
+            var marker_4981e083456a7616529cb78aa50bac21 = L.marker(
+                [-25.546, -49.221],
+                {
+}
+            ).addTo(feature_group_7f831f84f2b656f2778ca627090a1558);
+        
+    
+            var icon_4dbdffe20d55718d3ac7a46c162e68d2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_56d91a9e4dec5fbe47bdc9e48be468b7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ef439ced3353951678c865a2837bd5a6 = $(`<div id="html_ef439ced3353951678c865a2837bd5a6" style="width: 100.0%; height: 100.0%;"><b>Distrito Industrial Costeira</b><br>Setor: Industrial<br>Empregados: 1,500<br>Área: 90 ha</div>`)[0];
+                popup_56d91a9e4dec5fbe47bdc9e48be468b7.setContent(html_ef439ced3353951678c865a2837bd5a6);
+            
+        
+
+        marker_4981e083456a7616529cb78aa50bac21.bindPopup(popup_56d91a9e4dec5fbe47bdc9e48be468b7)
+        ;
+
+        
+    
+    
+                marker_4981e083456a7616529cb78aa50bac21.setIcon(icon_4dbdffe20d55718d3ac7a46c162e68d2);
+            
+    
+            var marker_6795184735cf24b335d37d6ec888a503 = L.marker(
+                [-25.572, -49.262],
+                {
+}
+            ).addTo(feature_group_7f831f84f2b656f2778ca627090a1558);
+        
+    
+            var icon_fa11e42de1df032df53f19abd260148e = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "darkred",
+  "iconColor": "white",
+  "icon": "industry",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_47e68f1d74b4ac9e8eae250c832cc3ee = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_513a6c33f0906af23ac1e7f203ab2fee = $(`<div id="html_513a6c33f0906af23ac1e7f203ab2fee" style="width: 100.0%; height: 100.0%;"><b>Polo Agroindustrial Colônia</b><br>Setor: Agroindustrial<br>Empregados: 600<br>Área: 60 ha</div>`)[0];
+                popup_47e68f1d74b4ac9e8eae250c832cc3ee.setContent(html_513a6c33f0906af23ac1e7f203ab2fee);
+            
+        
+
+        marker_6795184735cf24b335d37d6ec888a503.bindPopup(popup_47e68f1d74b4ac9e8eae250c832cc3ee)
+        ;
+
+        
+    
+    
+                marker_6795184735cf24b335d37d6ec888a503.setIcon(icon_fa11e42de1df032df53f19abd260148e);
+            
+    
+            feature_group_7f831f84f2b656f2778ca627090a1558.addTo(map_6e3fc4d06520ff2e493cffd075e640e5);
+        
+    
+            var feature_group_41256905c7f12b5ac1360fe1e8d6f7a8 = L.featureGroup(
+                {
+}
+            );
+        
+    
+            var circle_e1fc380cb1a9c84f9e46abf18b467318 = L.circle(
+                [-25.506, -49.168],
+                {"bubblingMouseEvents": true, "color": "#F18F01", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F18F01", "fillOpacity": 0.25, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 800, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41256905c7f12b5ac1360fe1e8d6f7a8);
+        
+    
+        var popup_f2e824c20d629735c17dbf4065514a79 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_40790ec49dc6c41dd395fcf52abbc18f = $(`<div id="html_40790ec49dc6c41dd395fcf52abbc18f" style="width: 100.0%; height: 100.0%;"><b>Expansão Norte (Afonso Pena/Guatupê)</b><br>Tipo: Comercial/Residencial<br>Investimento: R$450mi<br>Empregos: 3,200<br>Período: 2026-2030</div>`)[0];
+                popup_f2e824c20d629735c17dbf4065514a79.setContent(html_40790ec49dc6c41dd395fcf52abbc18f);
+            
+        
+
+        circle_e1fc380cb1a9c84f9e46abf18b467318.bindPopup(popup_f2e824c20d629735c17dbf4065514a79)
+        ;
+
+        
+    
+    
+            var marker_b852861421cadef015c17577edd1976e = L.marker(
+                [-25.506, -49.168],
+                {
+}
+            ).addTo(feature_group_41256905c7f12b5ac1360fe1e8d6f7a8);
+        
+    
+            var icon_ecb557d0d1f27fa852d7b7837bf7c731 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a7a56bb28bea0b99e7cbee061395d161 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_063cfc880e610c570a616518fd51a3a8 = $(`<div id="html_063cfc880e610c570a616518fd51a3a8" style="width: 100.0%; height: 100.0%;"><b>🚀 Expansão Norte (Afonso Pena/Guatupê)</b></div>`)[0];
+                popup_a7a56bb28bea0b99e7cbee061395d161.setContent(html_063cfc880e610c570a616518fd51a3a8);
+            
+        
+
+        marker_b852861421cadef015c17577edd1976e.bindPopup(popup_a7a56bb28bea0b99e7cbee061395d161)
+        ;
+
+        
+    
+    
+                marker_b852861421cadef015c17577edd1976e.setIcon(icon_ecb557d0d1f27fa852d7b7837bf7c731);
+            
+    
+            var circle_64d8c81a6d79da0deab98098f60898d3 = L.circle(
+                [-25.562, -49.252],
+                {"bubblingMouseEvents": true, "color": "#F18F01", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F18F01", "fillOpacity": 0.25, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 800, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41256905c7f12b5ac1360fe1e8d6f7a8);
+        
+    
+        var popup_f00cf81320fd603bb29728a41fd438bc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ec33b16b980627c35d482cd610d968b2 = $(`<div id="html_ec33b16b980627c35d482cd610d968b2" style="width: 100.0%; height: 100.0%;"><b>Eixo BR-376 (São Marcos)</b><br>Tipo: Industrial/Logístico<br>Investimento: R$680mi<br>Empregos: 5,800<br>Período: 2026-2031</div>`)[0];
+                popup_f00cf81320fd603bb29728a41fd438bc.setContent(html_ec33b16b980627c35d482cd610d968b2);
+            
+        
+
+        circle_64d8c81a6d79da0deab98098f60898d3.bindPopup(popup_f00cf81320fd603bb29728a41fd438bc)
+        ;
+
+        
+    
+    
+            var marker_8affcfdc2a4460f3849f104b511dde6f = L.marker(
+                [-25.562, -49.252],
+                {
+}
+            ).addTo(feature_group_41256905c7f12b5ac1360fe1e8d6f7a8);
+        
+    
+            var icon_f73c30c2260b432c73ae253489e399c3 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8f01c7734a56d8842730883b643d5c27 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_81d7eefec660011fa23a282bb3e02e62 = $(`<div id="html_81d7eefec660011fa23a282bb3e02e62" style="width: 100.0%; height: 100.0%;"><b>🚀 Eixo BR-376 (São Marcos)</b></div>`)[0];
+                popup_8f01c7734a56d8842730883b643d5c27.setContent(html_81d7eefec660011fa23a282bb3e02e62);
+            
+        
+
+        marker_8affcfdc2a4460f3849f104b511dde6f.bindPopup(popup_8f01c7734a56d8842730883b643d5c27)
+        ;
+
+        
+    
+    
+                marker_8affcfdc2a4460f3849f104b511dde6f.setIcon(icon_f73c30c2260b432c73ae253489e399c3);
+            
+    
+            var circle_fa12432e3fb272b8b5ee66c2842972bc = L.circle(
+                [-25.515, -49.169],
+                {"bubblingMouseEvents": true, "color": "#F18F01", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F18F01", "fillOpacity": 0.25, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 800, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41256905c7f12b5ac1360fe1e8d6f7a8);
+        
+    
+        var popup_9a388e8c0dec27967c49a5a38cba7e79 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_16b18917cb09a01802925925ce43426e = $(`<div id="html_16b18917cb09a01802925925ce43426e" style="width: 100.0%; height: 100.0%;"><b>Polo Aeroportuário</b><br>Tipo: Logístico/Tecnológico<br>Investimento: R$920mi<br>Empregos: 7,500<br>Período: 2027-2032</div>`)[0];
+                popup_9a388e8c0dec27967c49a5a38cba7e79.setContent(html_16b18917cb09a01802925925ce43426e);
+            
+        
+
+        circle_fa12432e3fb272b8b5ee66c2842972bc.bindPopup(popup_9a388e8c0dec27967c49a5a38cba7e79)
+        ;
+
+        
+    
+    
+            var marker_89897a7485671cc2068a33e3d6049a44 = L.marker(
+                [-25.515, -49.169],
+                {
+}
+            ).addTo(feature_group_41256905c7f12b5ac1360fe1e8d6f7a8);
+        
+    
+            var icon_4a5e405369c2b449ee0df0943460bf1b = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_4ec9c33ac75791b765d2f18daf1ca32a = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c04e060b0ce8f932ba513381effde5ee = $(`<div id="html_c04e060b0ce8f932ba513381effde5ee" style="width: 100.0%; height: 100.0%;"><b>🚀 Polo Aeroportuário</b></div>`)[0];
+                popup_4ec9c33ac75791b765d2f18daf1ca32a.setContent(html_c04e060b0ce8f932ba513381effde5ee);
+            
+        
+
+        marker_89897a7485671cc2068a33e3d6049a44.bindPopup(popup_4ec9c33ac75791b765d2f18daf1ca32a)
+        ;
+
+        
+    
+    
+                marker_89897a7485671cc2068a33e3d6049a44.setIcon(icon_4a5e405369c2b449ee0df0943460bf1b);
+            
+    
+            var circle_a0dbdda62c781d3fbbc6dab86e5c65fb = L.circle(
+                [-25.571, -49.263],
+                {"bubblingMouseEvents": true, "color": "#F18F01", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F18F01", "fillOpacity": 0.25, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 800, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41256905c7f12b5ac1360fe1e8d6f7a8);
+        
+    
+        var popup_e2b0751043a52440f22a884a7b8d27f8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_6f7d2ca3998731dfa9fd75cf113e791a = $(`<div id="html_6f7d2ca3998731dfa9fd75cf113e791a" style="width: 100.0%; height: 100.0%;"><b>Expansão Sul (Colônia Rio Grande)</b><br>Tipo: Agroindustrial<br>Investimento: R$180mi<br>Empregos: 1,200<br>Período: 2027-2030</div>`)[0];
+                popup_e2b0751043a52440f22a884a7b8d27f8.setContent(html_6f7d2ca3998731dfa9fd75cf113e791a);
+            
+        
+
+        circle_a0dbdda62c781d3fbbc6dab86e5c65fb.bindPopup(popup_e2b0751043a52440f22a884a7b8d27f8)
+        ;
+
+        
+    
+    
+            var marker_642dd863f78fe8fb61ba7dc839587ceb = L.marker(
+                [-25.571, -49.263],
+                {
+}
+            ).addTo(feature_group_41256905c7f12b5ac1360fe1e8d6f7a8);
+        
+    
+            var icon_1ec191ba86009e60a802be5b6fed8557 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_0b8bdfee69a6abd1470a5f6b0cac50fa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_d2228d0b31a5339acedc2724e5d2a0b7 = $(`<div id="html_d2228d0b31a5339acedc2724e5d2a0b7" style="width: 100.0%; height: 100.0%;"><b>🚀 Expansão Sul (Colônia Rio Grande)</b></div>`)[0];
+                popup_0b8bdfee69a6abd1470a5f6b0cac50fa.setContent(html_d2228d0b31a5339acedc2724e5d2a0b7);
+            
+        
+
+        marker_642dd863f78fe8fb61ba7dc839587ceb.bindPopup(popup_0b8bdfee69a6abd1470a5f6b0cac50fa)
+        ;
+
+        
+    
+    
+                marker_642dd863f78fe8fb61ba7dc839587ceb.setIcon(icon_1ec191ba86009e60a802be5b6fed8557);
+            
+    
+            var circle_4bd3d54b21693baae0b374e91c9bc1a5 = L.circle(
+                [-25.5455, -49.22],
+                {"bubblingMouseEvents": true, "color": "#F18F01", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F18F01", "fillOpacity": 0.25, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 800, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41256905c7f12b5ac1360fe1e8d6f7a8);
+        
+    
+        var popup_67939eadbbcda255bef1921e4d644daf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_9184d4769a6148eee63c46465db6f6b7 = $(`<div id="html_9184d4769a6148eee63c46465db6f6b7" style="width: 100.0%; height: 100.0%;"><b>Corredor Industrial Costeira</b><br>Tipo: Industrial<br>Investimento: R$350mi<br>Empregos: 2,800<br>Período: 2026-2029</div>`)[0];
+                popup_67939eadbbcda255bef1921e4d644daf.setContent(html_9184d4769a6148eee63c46465db6f6b7);
+            
+        
+
+        circle_4bd3d54b21693baae0b374e91c9bc1a5.bindPopup(popup_67939eadbbcda255bef1921e4d644daf)
+        ;
+
+        
+    
+    
+            var marker_3cc820dc362571d81422ab617f99c390 = L.marker(
+                [-25.5455, -49.22],
+                {
+}
+            ).addTo(feature_group_41256905c7f12b5ac1360fe1e8d6f7a8);
+        
+    
+            var icon_2d80e7e84787aac6bfcbc701fb98995f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_686a7556883ce3b44e1f01c599ba1142 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3536c58ebbddacaa13dc450ca9f606f7 = $(`<div id="html_3536c58ebbddacaa13dc450ca9f606f7" style="width: 100.0%; height: 100.0%;"><b>🚀 Corredor Industrial Costeira</b></div>`)[0];
+                popup_686a7556883ce3b44e1f01c599ba1142.setContent(html_3536c58ebbddacaa13dc450ca9f606f7);
+            
+        
+
+        marker_3cc820dc362571d81422ab617f99c390.bindPopup(popup_686a7556883ce3b44e1f01c599ba1142)
+        ;
+
+        
+    
+    
+                marker_3cc820dc362571d81422ab617f99c390.setIcon(icon_2d80e7e84787aac6bfcbc701fb98995f);
+            
+    
+            var circle_8879fb89431baeba14f5a2a30c2ad15b = L.circle(
+                [-25.602, -49.281],
+                {"bubblingMouseEvents": true, "color": "#F18F01", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F18F01", "fillOpacity": 0.25, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 800, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41256905c7f12b5ac1360fe1e8d6f7a8);
+        
+    
+        var popup_e32811d000b9e4e7d10a15eaaf95b677 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_77e3e23bf1f03edfe25ea83cb4e05432 = $(`<div id="html_77e3e23bf1f03edfe25ea83cb4e05432" style="width: 100.0%; height: 100.0%;"><b>Novo Centro Logístico Borda do Campo</b><br>Tipo: Logístico<br>Investimento: R$520mi<br>Empregos: 4,500<br>Período: 2028-2032</div>`)[0];
+                popup_e32811d000b9e4e7d10a15eaaf95b677.setContent(html_77e3e23bf1f03edfe25ea83cb4e05432);
+            
+        
+
+        circle_8879fb89431baeba14f5a2a30c2ad15b.bindPopup(popup_e32811d000b9e4e7d10a15eaaf95b677)
+        ;
+
+        
+    
+    
+            var marker_cc8222606658f0013c46d018169cb1ae = L.marker(
+                [-25.602, -49.281],
+                {
+}
+            ).addTo(feature_group_41256905c7f12b5ac1360fe1e8d6f7a8);
+        
+    
+            var icon_eedb02f3263a4ad74f636e3219326e37 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f08c2fbae1b18d510f73968a7ae30b16 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_61ab11717ba1149690bb63e8aa4bd7a0 = $(`<div id="html_61ab11717ba1149690bb63e8aa4bd7a0" style="width: 100.0%; height: 100.0%;"><b>🚀 Novo Centro Logístico Borda do Campo</b></div>`)[0];
+                popup_f08c2fbae1b18d510f73968a7ae30b16.setContent(html_61ab11717ba1149690bb63e8aa4bd7a0);
+            
+        
+
+        marker_cc8222606658f0013c46d018169cb1ae.bindPopup(popup_f08c2fbae1b18d510f73968a7ae30b16)
+        ;
+
+        
+    
+    
+                marker_cc8222606658f0013c46d018169cb1ae.setIcon(icon_eedb02f3263a4ad74f636e3219326e37);
+            
+    
+            var circle_5bb6c0b364c0cf0ca935fd14fefd502a = L.circle(
+                [-25.53, -49.208],
+                {"bubblingMouseEvents": true, "color": "#F18F01", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F18F01", "fillOpacity": 0.25, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 800, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41256905c7f12b5ac1360fe1e8d6f7a8);
+        
+    
+        var popup_3592f69c152baf8cb2bb8a03137233d4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7bf94edad53337796faa987457e3a36d = $(`<div id="html_7bf94edad53337796faa987457e3a36d" style="width: 100.0%; height: 100.0%;"><b>Expansão Tecnológica Centro</b><br>Tipo: Tecnológico/Serviços<br>Investimento: R$280mi<br>Empregos: 2,100<br>Período: 2026-2029</div>`)[0];
+                popup_3592f69c152baf8cb2bb8a03137233d4.setContent(html_7bf94edad53337796faa987457e3a36d);
+            
+        
+
+        circle_5bb6c0b364c0cf0ca935fd14fefd502a.bindPopup(popup_3592f69c152baf8cb2bb8a03137233d4)
+        ;
+
+        
+    
+    
+            var marker_e053be4d1cf927ece3f113eeab9730d4 = L.marker(
+                [-25.53, -49.208],
+                {
+}
+            ).addTo(feature_group_41256905c7f12b5ac1360fe1e8d6f7a8);
+        
+    
+            var icon_d240265ad082b0b0d62e625012da5c15 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_497ac07000151bacfdc2e37390e88503 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2fc9615bddaf69a139340c9ababc9ada = $(`<div id="html_2fc9615bddaf69a139340c9ababc9ada" style="width: 100.0%; height: 100.0%;"><b>🚀 Expansão Tecnológica Centro</b></div>`)[0];
+                popup_497ac07000151bacfdc2e37390e88503.setContent(html_2fc9615bddaf69a139340c9ababc9ada);
+            
+        
+
+        marker_e053be4d1cf927ece3f113eeab9730d4.bindPopup(popup_497ac07000151bacfdc2e37390e88503)
+        ;
+
+        
+    
+    
+                marker_e053be4d1cf927ece3f113eeab9730d4.setIcon(icon_d240265ad082b0b0d62e625012da5c15);
+            
+    
+            var circle_66b3c2b624fc12cd913e1bcbc901d35a = L.circle(
+                [-25.612, -49.292],
+                {"bubblingMouseEvents": true, "color": "#F18F01", "dashArray": null, "dashOffset": null, "fill": true, "fillColor": "#F18F01", "fillOpacity": 0.25, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "opacity": 1.0, "radius": 800, "stroke": true, "weight": 3}
+            ).addTo(feature_group_41256905c7f12b5ac1360fe1e8d6f7a8);
+        
+    
+        var popup_0fab05c05118ddec52f7ab74bb753188 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_86f419c5c2046703c72fa245875bc88f = $(`<div id="html_86f419c5c2046703c72fa245875bc88f" style="width: 100.0%; height: 100.0%;"><b>Zona Agroindustrial Miringuava</b><br>Tipo: Agroindustrial<br>Investimento: R$150mi<br>Empregos: 950<br>Período: 2028-2031</div>`)[0];
+                popup_0fab05c05118ddec52f7ab74bb753188.setContent(html_86f419c5c2046703c72fa245875bc88f);
+            
+        
+
+        circle_66b3c2b624fc12cd913e1bcbc901d35a.bindPopup(popup_0fab05c05118ddec52f7ab74bb753188)
+        ;
+
+        
+    
+    
+            var marker_5fc7bcd6d1551c134f4924f9b2bdb374 = L.marker(
+                [-25.612, -49.292],
+                {
+}
+            ).addTo(feature_group_41256905c7f12b5ac1360fe1e8d6f7a8);
+        
+    
+            var icon_f82f060edb5c48f0a5a411d00eb9024f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "orange",
+  "iconColor": "white",
+  "icon": "rocket",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_272b478cdec5b92d58c51573ff49cdf6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1dcda87d86cc4ba5a23899abf974ddd7 = $(`<div id="html_1dcda87d86cc4ba5a23899abf974ddd7" style="width: 100.0%; height: 100.0%;"><b>🚀 Zona Agroindustrial Miringuava</b></div>`)[0];
+                popup_272b478cdec5b92d58c51573ff49cdf6.setContent(html_1dcda87d86cc4ba5a23899abf974ddd7);
+            
+        
+
+        marker_5fc7bcd6d1551c134f4924f9b2bdb374.bindPopup(popup_272b478cdec5b92d58c51573ff49cdf6)
+        ;
+
+        
+    
+    
+                marker_5fc7bcd6d1551c134f4924f9b2bdb374.setIcon(icon_f82f060edb5c48f0a5a411d00eb9024f);
+            
+    
+            feature_group_41256905c7f12b5ac1360fe1e8d6f7a8.addTo(map_6e3fc4d06520ff2e493cffd075e640e5);
+        
+    
+            var layer_control_1d0b2a1b977ab9085b86aec91891f8ef_layers = {
+                base_layers : {
+                    "openstreetmap" : tile_layer_32165adcb1adc9a1fbef722ab32ccd31,
+                },
+                overlays :  {
+                    "\ud83d\udd25 Mapa de Calor Comercial" : feature_group_7c6d86335c2f4989f57eba17f4dd417e,
+                    "\ud83c\udfd8\ufe0f Bairros" : feature_group_1b15f8512698a9d471fb5cb60d0b4481,
+                    "\ud83c\udfea Com\u00e9rcios" : feature_group_b5cfdab1669c5b8acdf1b1dbb14cd637,
+                    "\ud83c\udfe5 Sa\u00fade" : feature_group_c2070ebda20a3f0e0e4deacf3fbd16b3,
+                    "\ud83c\udfed Ind\u00fastrias" : feature_group_7f831f84f2b656f2778ca627090a1558,
+                    "\ud83d\udcc8 Zonas Crescimento 2026-2032" : feature_group_41256905c7f12b5ac1360fe1e8d6f7a8,
+                },
+            };
+            let layer_control_1d0b2a1b977ab9085b86aec91891f8ef = L.control.layers(
+                layer_control_1d0b2a1b977ab9085b86aec91891f8ef_layers.base_layers,
+                layer_control_1d0b2a1b977ab9085b86aec91891f8ef_layers.overlays,
+                {
+  "position": "topright",
+  "collapsed": false,
+  "autoZIndex": true,
+}
+            ).addTo(map_6e3fc4d06520ff2e493cffd075e640e5);
+
+        
+</script>
+</html>

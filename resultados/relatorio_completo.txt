@@ -1,0 +1,89 @@
+================================================================================
+RELATÓRIO COMPLETO - MODELO ESTATÍSTICO AVANÇADO
+COMÉRCIO DE SÃO JOSÉ DOS PINHAIS (PR)
+================================================================================
+Data: 10/02/2026 01:58
+Autor: Luiz Tiago Wilcke
+Módulos: 32
+================================================================================
+
+1. DADOS POPULACIONAIS
+----------------------------------------
+Fonte: IBGE Censos Demográficos
+- 1970: 34.254 hab | 1980: 70.634 hab
+- 1991: 127.455 hab | 2000: 204.316 hab
+- 2010: 264.210 hab | 2022: 329.628 hab
+- 2025 (est): 349.880 hab
+Crescimento 1970-2022: 862%
+
+2. DADOS COMERCIAIS
+----------------------------------------
+Total empresas (2024): ~21.300
+- Varejo: 7.880 | Atacado: 1.340
+- Serviços: 7.310 | Indústria: 3.210
+PIB per capita: R$ 80.717,40 (2021)
+
+3. SAÚDE
+----------------------------------------
+UBS: 30 | Hospitais: 4 | UPAs: 3 | CAPS: 3
+Total leitos: 418 | Médicos: 1.280
+Cobertura ESF: 78%
+
+4. INDÚSTRIAS PRINCIPAIS
+----------------------------------------
+Renault: 7.500 empregados (desde 1998)
+Audi: 1.200 empregados (desde 1999)
+O Boticário: 3.500 empregados
+
+5. PROJEÇÕES 2026-2032
+----------------------------------------
+Ano           Pop       PIB pc   Empresas
+2026      355,000 R$    97,864     22,195
+2027      360,500 R$   101,779     23,127
+2028      366,100 R$   105,850     24,098
+2029      371,800 R$   110,084     25,110
+2030      377,600 R$   114,487     26,165
+2031      383,500 R$   119,067     27,264
+2032      389,500 R$   123,829     28,409
+
+6. RESULTADOS ESTATÍSTICOS
+----------------------------------------
+- Correlação População-Empresas: >0.99 (Pearson)
+- Mann-Kendall População: tendência crescente significativa
+- ANOVA empresas por período: diferenças significativas
+- PCA: CP1 explica >60% da variância
+- K-Means: 3 clusters de bairros identificados
+- Bayesiano: posterior concentrada em ~7% crescimento
+
+7. ARQUIVOS GERADOS
+----------------------------------------
+  dashboard.html (9,094 bytes)
+  desenho_cidade_sjp.png (365,856 bytes)
+  grafico01_crescimento_populacional.png (90,083 bytes)
+  grafico02_taxa_crescimento.png (44,225 bytes)
+  grafico03_piramide_etaria.png (56,597 bytes)
+  grafico04_evolucao_empresas.png (69,039 bytes)
+  grafico05_composicao_setorial.png (83,928 bytes)
+  grafico06_pib_historico.png (75,170 bytes)
+  grafico07_evolucao_saude.png (116,485 bytes)
+  grafico08_heatmap_correlacao.png (61,425 bytes)
+  grafico09_regressao.png (100,543 bytes)
+  grafico10_polinomial.png (114,998 bytes)
+  grafico11_decomposicao.png (183,832 bytes)
+  grafico12_previsao_arima.png (89,853 bytes)
+  grafico13_boxplot.png (74,277 bytes)
+  grafico14_dendrograma.png (86,122 bytes)
+  grafico15_pca_biplot.png (94,300 bytes)
+  grafico16_mapa_calor.png (123,876 bytes)
+  grafico17_violin_renda.png (53,892 bytes)
+  grafico18_radar_bairros.png (284,867 bytes)
+  grafico19_previsao_comercio.png (79,026 bytes)
+  grafico20_posterior_bayesiano.png (128,925 bytes)
+  grafico21_industrial.png (73,633 bytes)
+  grafico22_morbidade.png (62,883 bytes)
+  mapa_sjp_comercial.html (106,576 bytes)
+  relatorio_completo.txt (0 bytes)
+
+================================================================================
+FIM DO RELATÓRIO
+================================================================================
